@@ -575,3 +575,31 @@ body { background-image: radial-gradient(ellipse at 78% 8%, rgba(194, 113, 67, .
   .gas-history-filters select, .gas-history-filters>input { width: 100%; min-width: 0; font-size: 10px; }
 }
 @media (max-width: 360px) { .gas-form { grid-template-columns: 1fr; } .gas-form-actions .gas-button { flex: 1 1 auto; } .gas-model-metrics div { flex-direction: column; } .gas-model-metrics div span:last-child { text-align: left; } }
+
+/* Sidebar scrolling and collapse controls */
+.sidebar { overflow: hidden; }
+.sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.brand { flex: 0 0 54px; }
+.desktop-sidebar-toggle { display: none; }
+@media (min-width: 701px) {
+  .desktop-sidebar-toggle { display: grid; }
+  .sidebar-collapsed .sidebar { width: 78px; padding-inline: 12px; }
+  .sidebar-collapsed .main-area { margin-left: 78px; }
+  .sidebar-collapsed .brand { justify-content: center; padding-left: 0; }
+  .sidebar-collapsed .brand img { width: 40px; height: 40px; object-fit: contain; }
+  .sidebar-collapsed .workspace { justify-content: center; margin-inline: 0; padding: 8px; }
+  .sidebar-collapsed .workspace > div:not(.workspace-icon),
+  .sidebar-collapsed .workspace > svg,
+  .sidebar-collapsed .nav-caption,
+  .sidebar-collapsed .nav-item > span,
+  .sidebar-collapsed .sidebar-bottom { display: none; }
+  .sidebar-collapsed .nav-item { justify-content: center; gap: 0; padding-inline: 0; }
+}
