@@ -1,0 +1,15 @@
+services:
+  api:
+    build: ./backend
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      BILL_PREDICTION_DATABASE_URL: sqlite:////data/bill_prediction.db
+      BILL_PREDICTION_DATA_DIR: /data
+      BILL_PREDICTION_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080
+    volumes: ["bill-data:/data"]
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [api]
+volumes:
+  bill-data:
